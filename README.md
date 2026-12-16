@@ -1,6 +1,12 @@
 # Fleet Analysis Dashboard
+An interactive Power BI dashboard analyzing ministry print fleet health, multi-year print volume trends (2017–2022), colour vs. monochrome cost drivers, and duplex (double-sided) sustainability adoption across ministries and geographic locations.
 ![Dashboard Overview Preview](images/Dashboard_Overview.gif)
 <p><i>(If the gif doesn't play automatically, press the play button)</i></p>
+
+## Key Insights & Executive Summary
+| Metric | Value | Business Context |
+| :--- | :--- | :--- |
+| **Total Fleet Size** | **505 devices** | Distributed across Urban (88.12%), Rural (7.72%), Remote, and Unknown sites |
 
 ## Static Views
 *   **Overview Page:**
