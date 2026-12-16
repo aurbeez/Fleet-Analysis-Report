@@ -14,7 +14,7 @@ An interactive Power BI dashboard analyzing print fleet health, multi-year print
 | **Simplex vs. Duplex** | **56.70% / 43.30%** | Major sustainability opportunity; shifting defaults to duplex cuts paper waste |
 
 * **Urban vs. Rural Duplex Gap:** Duplex printing is heavily concentrated in Urban locations (55M pages) compared to Rural (4M) and Remote sites. Standardizing printer driver defaults and policies in non-urban offices represents a high-impact sustainability win.
-* **Fleet Composition:** Colour MFD LaserJets (346) and Small Mono MFDs (118) account for over 91% of the entire fleet.
+* **Fleet Composition:** Colour MFD LaserJets (346) and Small Mono MFDs (118) account for the majority of the fleet.
 
 ---
 
@@ -49,3 +49,15 @@ Maps device distribution geographically using latitude and longitude, sizing bub
 * **Protecting Aggregations:** Left missing `Age` values as `null` rather than `0` for newly appended records to prevent artificially lowering the Average Device Age calculation.
 * **Schema Disambiguation:** Renamed overlapping `Area` columns to `Ministry Code` (in `Ministry Key` and `Fleet`) and `Location Type` (in `Geo Location`) for clarity across joins and visuals.
 * **Data Quality & Standardization:** Audited Column Distribution, Quality, and Profile; standardized text casing and trimming; corrected `"Port Mcneil"` to `"Port McNeill"` to match `Geo Location`; cast usage counts (`Mono`, `Color`, `Copy`, `Scan`, `Simplex`, `Duplex`) to Whole Numbers; and set `Year` to *Don't Summarize*.
+
+---
+
+## Data Modeling & DAX Highlights
+
+![Data Model View](images/Data_Model.png)
+
+* **Star/Snowflake Architecture:** `Usage Data` serves as the central fact table connected via a **one-to-many** relationship on `Serial Number` to `Fleet`. Supporting dimension tables (`Ministry Key`, `Geo Location`, `Model Category Key`) connect one-to-many to `Fleet`.
+* **Clean Filter Propagation:** Intentionally avoided creating a direct relationship between `Model Category Key` and `Usage Data` to prevent ambiguous filter paths.
+* **Dedicated Measures Table:** All DAX calculations are organized in a centralized `Key Measures` table, including:
+* **Graceful Null Handling:** Calculated columns (`Display Ministry`, `Display Location Type`, `Display City`) using `COALESCE` and `RELATED` so unmatched records surface cleanly as `"Unknown"` in charts and slicers.
+* **Core KPIs:** `Total Fleet Size` (`DISTINCTCOUNT`), `Operational Fleet Size`, `Percent Operational`, `Total Print Volume`, `Percent of Total Volume Printed in Colour`, `Average Device Age`, and `Simplex` / `Duplex` totals.
