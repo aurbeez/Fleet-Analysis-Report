@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Fleet_Usage_Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9b7235d5-ecdd-4f07-86db-0aa97f73df9a"
+  }
+}
