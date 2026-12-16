@@ -40,3 +40,12 @@ Maps device distribution geographically using latitude and longitude, sizing bub
 * **Interactive Filters:** City and Ministry slicers.
 
 ![Location Details Page Preview](images/Location_Page.png)
+
+---
+
+## Data Cleaning & Transformation (Power Query)
+
+* **Resolving Orphan Records:** Executed a **Left Anti Join** between `Usage Data` and `Fleet` to isolate serial numbers present in usage logs but missing from the master fleet table, then appended them to `Fleet` so no print volume was dropped.
+* **Protecting Aggregations:** Left missing `Age` values as `null` rather than `0` for newly appended records to prevent artificially lowering the Average Device Age calculation.
+* **Schema Disambiguation:** Renamed overlapping `Area` columns to `Ministry Code` (in `Ministry Key` and `Fleet`) and `Location Type` (in `Geo Location`) for clarity across joins and visuals.
+* **Data Quality & Standardization:** Audited Column Distribution, Quality, and Profile; standardized text casing and trimming; corrected `"Port Mcneil"` to `"Port McNeill"` to match `Geo Location`; cast usage counts (`Mono`, `Color`, `Copy`, `Scan`, `Simplex`, `Duplex`) to Whole Numbers; and set `Year` to *Don't Summarize*.
