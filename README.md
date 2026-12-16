@@ -13,12 +13,30 @@ An interactive Power BI dashboard analyzing print fleet health, multi-year print
 | **Colour Print Share** | **38.04%** | Primary cost-reduction lever due to higher per-page colour printing costs |
 | **Simplex vs. Duplex** | **56.70% / 43.30%** | Major sustainability opportunity; shifting defaults to duplex cuts paper waste |
 
+* **Urban vs. Rural Duplex Gap:** Duplex printing is heavily concentrated in Urban locations (55M pages) compared to Rural (4M) and Remote sites. Standardizing printer driver defaults and policies in non-urban offices represents a high-impact sustainability win.
+* **Fleet Composition:** Colour MFD LaserJets (346) and Small Mono MFDs (118) account for over 91% of the entire fleet.
 
+---
 
-## Static Views
-*   **Overview Page:**
+## Dashboard Pages & Features
+
+### 1. Overview
+Provides a high-level snapshot of fleet capacity, operational status, multi-year print volume trends, and breakdowns by Ministry and Device Category.
+* **Interactive Filters:** Location Type and Ministry slicers.
+* **Drill-Through:** Select any bar in **Fleet Size by Device Category** and use the drill-through button (`Ctrl+Click` in Desktop) to inspect individual devices on the Device Details page.
+
 ![Overview Page Preview](images/Overview_Page.png)
-*   **Device Details Page:**
+
+### 2. Device Details
+Delivers granular, serial-number-level device reporting alongside yearly Colour vs. Mono proportions and Simplex vs. Duplex splits.
+* **Standalone & Drill-Through Ready:** Includes a bookmark-powered **Reset Filters** button so users can clear drill-through context and explore the entire fleet directly.
+* **Interactive Filters:** Device Category and Ministry slicers.
+
 ![Device Details Page Preview](images/Device_Page.png)
-*   **Location Details Page:**
+
+### 3. Location Details
+Maps device distribution geographically using latitude and longitude, sizing bubbles by fleet count and colour-coding by operational status.
+* **Location Type Analysis:** Compares fleet share and duplex volume across Urban, Rural, Remote, and Unknown sites, paired with actionable policy callouts.
+* **Interactive Filters:** City and Ministry slicers.
+
 ![Location Details Page Preview](images/Location_Page.png)
