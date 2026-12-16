@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "5443ada9e8e532bc38c8",
+  "position": {
+    "x": 173.75,
+    "y": 226.25,
+    "z": 3000,
+    "height": 482.5,
+    "width": 453.75,
+    "tabOrder": 9000
+  },
+  "visualGroup": {
+    "displayName": "Fleet Size by Ministry Visual",
+    "groupMode": "ScaleMode"
+  }
+}
