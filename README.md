@@ -57,7 +57,14 @@ Maps device distribution geographically using latitude and longitude, sizing bub
 ![Data Model View](images/Data_Model.png)
 
 * **Star/Snowflake Architecture:** `Usage Data` serves as the central fact table connected via a **one-to-many** relationship on `Serial Number` to `Fleet`. Supporting dimension tables (`Ministry Key`, `Geo Location`, `Model Category Key`) connect one-to-many to `Fleet`.
-* **Clean Filter Propagation:** Intentionally avoided creating a direct relationship between `Model Category Key` and `Usage Data` to prevent ambiguous filter paths.
 * **Dedicated Measures Table:** All DAX calculations are organized in a centralized `Key Measures` table, including:
 * **Graceful Null Handling:** Calculated columns (`Display Ministry`, `Display Location Type`, `Display City`) using `COALESCE` and `RELATED` so unmatched records surface cleanly as `"Unknown"` in charts and slicers.
 * **Core KPIs:** `Total Fleet Size` (`DISTINCTCOUNT`), `Operational Fleet Size`, `Percent Operational`, `Total Print Volume`, `Percent of Total Volume Printed in Colour`, `Average Device Age`, and `Simplex` / `Duplex` totals.
+
+---
+
+## UI/UX Design Choices
+
+* **Intentional Colour Palette:** Built around muted, desaturated reds rather than pure red to maintain a cohesive brand identity without inadvertently signaling errors or missed targets.
+* **Custom Navigation & Branding:** Designed the left-hand navigation panel and **R** logo placeholder in **Adobe Photoshop**, wired with page navigation buttons (`Overview`, `Device`, `Location`)[Navigate using them using `Ctrl+Click` in Desktop].
+* **Visual Hierarchy:** Used rounded rectangle shape containers as card backgrounds to establish consistent spacing and clean visual grouping across all three pages.
